@@ -68,25 +68,6 @@
             git fetch \"$CURRENT_REMOTE_NAME\" || return $?; \
             git reset --hard \"$CURRENT_REMOTE_NAME/$CURRENT_BRANCH_NAME\"; \
         }; f"
-    # PRをチェックアウトする (リモート名とPR番号とローカルブランチ名を指定する)
-    checkout-pr = "!f() { \
-            REMOTE_NAME=\"$1\"; \
-            PR_NUMBER=\"$2\"; \
-            BRANCH_NAME=\"$3\"; \
-            [ -z \"$REMOTE_NAME\" ] && { echo 'usage: git checkout-pr <remote> <pr-number> <branch>'; return 1; }; \
-            [ -z \"$PR_NUMBER\" ] && { echo 'usage: git checkout-pr <remote> <pr-number> <branch>'; return 1; }; \
-            [ -z \"$BRANCH_NAME\" ] && { echo 'usage: git checkout-pr <remote> <pr-number> <branch>'; return 1; }; \
-            git fetch \"$REMOTE_NAME\" \"pull/$PR_NUMBER/head:$BRANCH_NAME\" || return $?; \
-            git checkout \"$BRANCH_NAME\"; \
-        }; f"
-    # PRのコミットを取得する (リモート名とPR番号を指定する)
-    pull-pr = "!f() { \
-            REMOTE_NAME=\"$1\"; \
-            PR_NUMBER=\"$2\"; \
-            [ -z \"$REMOTE_NAME\" ] && { echo 'usage: git pull-pr <remote> <pr-number>'; return 1; }; \
-            [ -z \"$PR_NUMBER\" ] && { echo 'usage: git pull-pr <remote> <pr-number>'; return 1; }; \
-            git pull \"$REMOTE_NAME\" \"pull/$PR_NUMBER/head\"; \
-        }; f"
     # ファイルの変更を無視する (ファイルを指定する)
     skip = "!f() { \
             FILE_PATH=\"$1\"; \
@@ -95,15 +76,6 @@
         }; f"
     # 変更を無視するファイルの一覧を出力する
     ls-skips = "!f() { git ls-files -v | grep '^S'; }; f"
-    # ブランチをローカルとリモートの両方から削除する (ブランチ名を指定する)
-    branch-d = "!f() { \
-            BRANCH_NAME=\"$1\"; \
-            [ -z \"$BRANCH_NAME\" ] && { echo 'usage: git branch-d <branch>'; return 1; }; \
-            git branch -D \"$BRANCH_NAME\" || return $?; \
-            if git ls-remote --exit-code --heads origin \"$BRANCH_NAME\" >/dev/null 2>&1; then \
-                git push origin --delete \"$BRANCH_NAME\"; \
-            fi; \
-        }; f"
 [end-alias]
 [memo]
     # リモートを追跡するブランチを別名で作成して切り替える (ローカルブランチ名とリモートブランチ名を指定する)
