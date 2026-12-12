@@ -30,7 +30,26 @@ alias h='history'
 
 alias date='date +"%Y/%m/%d %H:%M:%S %Z"'
 
-alias mem='free --mega'
+alias mem-mega='free --mega'    # メモリ使用量を MB (1000² バイト) 単位で出力する
+alias mem-mebi='free --mebi'    # メモリ使用量を MiB (1024² バイト) 単位で出力する
+alias mem-human='free -h'       # メモリ使用量を単位付き (Gi, Mi) で読みやすく出力する
 
-alias ipv4='ip -br -4 addr'
-alias ipv6='ip -br -6 addr'
+alias ipv4='ip -c -br -4 addr'
+alias ipv6='ip -c -br -6 addr'
+
+alias disk-list='lsblk -e 7 -o NAME,SIZE,TYPE,FSTYPE,LABEL,MOUNTPOINTS' # ディスク構成を出力する (snap の loop を除く)
+alias disk-uuid='lsblk -e 7 -o NAME,FSTYPE,LABEL,UUID'                  # パーティションの UUID を出力する (fstab 記述用)
+
+# ll の出力の先頭列に、各アイテムの容量 (フォルダは中身を含む) を追加して出力する
+# 使い方: ll-sz [フォルダ] (省略時はカレントフォルダ)
+ll-sz() {
+    (
+        cd -- "${1:-.}" || exit
+        # 左: 各アイテムの容量 / 右: ll の出力 (先頭の total 行を除く) を1行ずつ横に連結する
+        paste -d ' ' \
+            <(command ls -A1 | while IFS= read -r f; do printf '%5s\n' "$(command du -sh -- "$f" 2>/dev/null | cut -f1)"; done) \
+            <(command ls -AlF --color=always --time-style=+"%Y/%m/%d %H:%M:%S %Z" | command tail -n +2)
+        # フォルダ全体の容量 (中身を含む) を出力する
+        printf '%5s 合計\n' "$(command du -sh . 2>/dev/null | cut -f1)"
+    )
+}
