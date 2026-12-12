@@ -2,9 +2,6 @@ alias al='cat ~/.bash_aliases'
 
 alias sudo='sudo ' # sudo コマンドでエイリアスを使えるように設定する
 
-if [ -x /usr/bin/dircolors ]; then
-
-test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
 alias ls='ls --color=auto --time-style=+"%Y/%m/%d %H:%M:%S %Z"'
 alias dir='dir --color=auto'
 alias vdir='vdir --color=auto'
@@ -12,8 +9,6 @@ alias vdir='vdir --color=auto'
 alias grep='grep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
-
-fi
 
 alias ll='ls -AlF'
 alias ld='find `pwd` -maxdepth 10 -type d -print0 | xargs -0 ls -AlFd'

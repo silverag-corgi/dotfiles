@@ -18,6 +18,11 @@ shopt -s checkwinsize   # コマンド実行後にウィンドウサイズをチ
 # less コマンドで非テキストファイル(pdfやzipなど)を確認する際、より見やすくするために適切なフィルタリングが行われるように設定する
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
+# ls コマンドの色設定 (LS_COLORS) を読み込む (~/.dircolors があればそちらを優先する)
+if [ -x /usr/bin/dircolors ]; then
+    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+fi
+
 # エイリアス定義ファイルを読み込む
 export BASH_ALIASES_PATH=~/.bash_aliases
 if [ -f "${BASH_ALIASES_PATH}" ]; then
