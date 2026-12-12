@@ -27,6 +27,9 @@
 [fetch]
     # `git fetch`を実行した際にリモートで削除されたブランチをローカルでも削除する (削除する)
     prune = true
+[pull]
+    # `git pull`を実行した際にリモートの変更を取り込む方法を指定する (リベースする)
+    rebase = true
 [push]
     # `git push`を実行した際にブランチを自動的に指定する (現在のブランチを指定する)
     default = current
