@@ -2,13 +2,8 @@ alias al='cat ~/.bash_aliases'
 
 alias sudo='sudo ' # sudo コマンドでエイリアスを使えるように設定する
 
-alias ls='ls --color=auto --time-style=+"%Y/%m/%d %H:%M:%S %Z"'
-alias dir='dir --color=auto'
-alias vdir='vdir --color=auto'
-
-alias grep='grep --color=auto'
-alias fgrep='fgrep --color=auto'
-alias egrep='egrep --color=auto'
+alias ls='ls --color=auto --time-style=+"%Y/%m/%d %H:%M:%S %Z"' # 色付きで出力し、日時の形式を変更する
+alias grep='grep --color=auto'                                  # 一致した部分を色付きで出力する
 
 alias ll='ls -AlF'
 alias ld='find `pwd` -maxdepth 10 -type d -print0 | xargs -0 ls -AlFd'
