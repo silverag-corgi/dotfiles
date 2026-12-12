@@ -73,16 +73,16 @@ function change_prompt_format() {
 }
 
 # SSHの自動認証を有効化する
-export SSH_KEY_PATH=~/.ssh/id_rsa
+export SSH_KEY_PATH=~/.ssh/id_ed25519
 export KEYCHAIN_PATH=/usr/bin/keychain
 if [ ! -f "${SSH_KEY_PATH}" ]; then
-    # echo "DBG: 'id_rsa' is not found at '${SSH_KEY_PATH}'."
+    # echo "DBG: 'id_ed25519' is not found at '${SSH_KEY_PATH}'."
     :
 elif [ ! -x "${KEYCHAIN_PATH}" ]; then
     # echo "DBG: '${KEYCHAIN_PATH}' is not found or not executable."
     :
 else
-    # echo "DBG: 'id_rsa' is found at '${SSH_KEY_PATH}'."
+    # echo "DBG: 'id_ed25519' is found at '${SSH_KEY_PATH}'."
     ${KEYCHAIN_PATH} -q --nogui ${SSH_KEY_PATH}
     source ~/.keychain/${HOSTNAME}-sh
 fi
