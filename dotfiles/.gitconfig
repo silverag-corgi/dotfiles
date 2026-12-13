@@ -36,6 +36,9 @@
 [rebase]
     # `git rebase`を実行した際に自動的に`git stash`も実行する (実行する)
     autostash = true
+[completion]
+    # `git`のサブコマンドを補完する際に候補から除外する (補助用のエイリアスを除外する)
+    commands = -fetch-current-branch
 [alias]
     # Reference: https://git-scm.com/docs
 
@@ -74,23 +77,24 @@
     # Branching and Merging
 
     # Sharing and Updating Projects
+    ## 現在のブランチのリモートをフェッチして、リモートブランチ名を出力する
+    fetch-current-branch = "!f() { \
+            CURRENT_BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD) || return $?; \
+            [ \"$CURRENT_BRANCH_NAME\" = HEAD ] && { echo 'error: detached HEAD' >&2; return 1; }; \
+            CURRENT_REMOTE_NAME=$(git config --get \"branch.$CURRENT_BRANCH_NAME.remote\") || return $?; \
+            [ -z \"$CURRENT_REMOTE_NAME\" ] && { echo 'error: no remote configured' >&2; return 1; }; \
+            git fetch \"$CURRENT_REMOTE_NAME\" >&2 || return $?; \
+            echo \"$CURRENT_REMOTE_NAME/$CURRENT_BRANCH_NAME\"; \
+        }; f"
     ## 強制的にプルする(softリセット)
     pull-f = "!f() { \
-            CURRENT_BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD) || return $?; \
-            [ \"$CURRENT_BRANCH_NAME\" = HEAD ] && { echo 'error: detached HEAD'; return 1; }; \
-            CURRENT_REMOTE_NAME=$(git config --get \"branch.$CURRENT_BRANCH_NAME.remote\") || return $?; \
-            [ -z \"$CURRENT_REMOTE_NAME\" ] && { echo 'error: no remote configured'; return 1; }; \
-            git fetch \"$CURRENT_REMOTE_NAME\" || return $?; \
-            git reset --soft \"$CURRENT_REMOTE_NAME/$CURRENT_BRANCH_NAME\"; \
+            REMOTE_BRANCH_NAME=$(git fetch-current-branch) || return $?; \
+            git reset --soft \"$REMOTE_BRANCH_NAME\"; \
         }; f"
     ## 強制的にプルする(hardリセット)
     pull-f-hard = "!f() { \
-            CURRENT_BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD) || return $?; \
-            [ \"$CURRENT_BRANCH_NAME\" = HEAD ] && { echo 'error: detached HEAD'; return 1; }; \
-            CURRENT_REMOTE_NAME=$(git config --get \"branch.$CURRENT_BRANCH_NAME.remote\") || return $?; \
-            [ -z \"$CURRENT_REMOTE_NAME\" ] && { echo 'error: no remote configured'; return 1; }; \
-            git fetch \"$CURRENT_REMOTE_NAME\" || return $?; \
-            git reset --hard \"$CURRENT_REMOTE_NAME/$CURRENT_BRANCH_NAME\"; \
+            REMOTE_BRANCH_NAME=$(git fetch-current-branch) || return $?; \
+            git reset --hard \"$REMOTE_BRANCH_NAME\"; \
         }; f"
     ## 強制的にプッシュする
     push-f = push --force-with-lease
