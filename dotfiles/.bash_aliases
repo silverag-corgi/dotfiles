@@ -1,4 +1,12 @@
-alias al='cat ~/.bash_aliases'
+# エイリアス一覧を出力する (説明のコメントを色付きで出力する)
+al() {
+    local remove_color='\x1b[00;00m'
+    local comment_color='\x1b[01;34m'
+    sed -E \
+        -e "s/^# .*/${comment_color}&${remove_color}/" \
+        -e "s/^(alias .*\S\s+)(# .*)$/\1${comment_color}\2${remove_color}/" \
+        ~/.bash_aliases
+}
 
 alias sudo='sudo ' # sudo コマンドでエイリアスを使えるように設定する
 
