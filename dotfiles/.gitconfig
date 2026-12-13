@@ -41,9 +41,25 @@
 
     # Original
     ## エイリアス一覧を出力する
-    al = "!f() { cat ~/.gitconfig | sed -n '/\\[alias\\]/,/\\[end-alias\\]/p' | grep --color=auto -E '^\\s{4}#\\s.*|$'; }; f"
+    al = "!f() { \
+            local remove_color='\\x1b[00;00m'; \
+            local heading_color='\\x1b[01;32m'; \
+            local comment_color='\\x1b[01;34m'; \
+            sed -n '/\\[alias\\]/,/\\[end-alias\\]/p' ~/.gitconfig \
+            | sed -E \
+                -e \"s/^\\s{4}\\x23 .*/${heading_color}&${remove_color}/\" \
+                -e \"s/^\\s{4}\\x23{2} .*/${comment_color}&${remove_color}/\"; \
+        }; f"
     ## メモ一覧を出力する
-    memo = "!f() { cat ~/.gitconfig | sed -n '/\\[memo\\]/,/\\[end-memo\\]/p' | grep --color=auto -E '^\\s{4}#\\s.*|$'; }; f"
+    memo = "!f() { \
+            local remove_color='\\x1b[00;00m'; \
+            local heading_color='\\x1b[01;32m'; \
+            local comment_color='\\x1b[01;34m'; \
+            sed -n '/\\[memo\\]/,/\\[end-memo\\]/p' ~/.gitconfig \
+            | sed -E \
+                -e \"s/^\\s{4}\\x23 .*/${heading_color}&${remove_color}/\" \
+                -e \"s/^\\s{4}\\x23{2} .*/${comment_color}&${remove_color}/\"; \
+        }; f"
 
     # Setup and Config
 
