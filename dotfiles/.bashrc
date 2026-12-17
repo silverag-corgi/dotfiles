@@ -78,16 +78,17 @@ function change_prompt_format() {
 }
 
 # SSHの自動認証を有効化する
-export SSH_KEY_PATH=~/.ssh/id_ed25519
+# 対象: 日付付きの鍵 (例: id_ed25519.20261208、id_rsa4096.20261217)、従来の鍵 (id_rsa)
+SSH_KEY_PATHS=($(compgen -G "${HOME}/.ssh/id_*.[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]") $(compgen -G "${HOME}/.ssh/id_rsa"))
 export KEYCHAIN_PATH=/usr/bin/keychain
-if [ ! -f "${SSH_KEY_PATH}" ]; then
-    # echo "DBG: 'id_ed25519' is not found at '${SSH_KEY_PATH}'."
+if [ ${#SSH_KEY_PATHS[@]} -eq 0 ]; then
+    # echo "DBG: SSH keys are not found at '${HOME}/.ssh'."
     :
 elif [ ! -x "${KEYCHAIN_PATH}" ]; then
     # echo "DBG: '${KEYCHAIN_PATH}' is not found or not executable."
     :
 else
-    # echo "DBG: 'id_ed25519' is found at '${SSH_KEY_PATH}'."
-    ${KEYCHAIN_PATH} -q --nogui ${SSH_KEY_PATH}
+    # echo "DBG: SSH keys are found: ${SSH_KEY_PATHS[*]}"
+    ${KEYCHAIN_PATH} -q --nogui "${SSH_KEY_PATHS[@]}"
     source ~/.keychain/${HOSTNAME}-sh
 fi
