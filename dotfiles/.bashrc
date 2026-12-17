@@ -51,7 +51,7 @@ function change_prompt_format() {
     local ps1_work_color='\[\033[01;34m\]'
 
     if [ ! -f "${GIT_PROMPT_SH_PATH}" ]; then
-        echo "ERR: 'git-prompt.sh' is not found at '${GIT_PROMPT_SH_PATH}'."
+        # echo "DBG: 'git-prompt.sh' is not found at '${GIT_PROMPT_SH_PATH}'."
         PS1="\n[${ps1_user_color}\u${remove_color} ${ps1_work_color}\w${remove_color}]\n\$ "
     else
         # echo "DBG: 'git-prompt.sh' is found at '${GIT_PROMPT_SH_PATH}'."
